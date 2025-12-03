@@ -1,0 +1,96 @@
+/* Projeto Minha Cifra - Estilos
+  
+*/
+
+body {
+    background-color: #e9ecef; /* Mudei para um cinza levemente diferente */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding-bottom: 60px; /* Espaço pro conteudo não colar no fim da tela */
+    margin: 0;
+}
+
+/* --- Estilo do Cabeçalho (Topo) --- */
+.fundo-azul-topo {
+    /* Degrade azul que escolhi para o tema */
+    background: linear-gradient(135deg, #0d6efd, #0a58ca);
+    color: white;
+    padding: 25px 20px 80px 20px; 
+    border-bottom-left-radius: 25px;
+    border-bottom-right-radius: 25px;
+    margin-bottom: -50px; /* Truque para o card subir no header */
+    position: relative;
+}
+
+.titulo-principal {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Icones do menu superior */
+.icone-nav {
+    cursor: pointer;
+    color: white;
+    opacity: 0.9;
+    transition: transform 0.2s;
+}
+
+/* Efeito ao passar o mouse */
+.icone-nav:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* --- Cards e Caixas de Conteúdo --- */
+.card-destaque, .box-branco {
+    background: white;
+    border-radius: 15px; /* Arredondamento das bordas */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05); /* Sombra suave */
+    border: none;
+}
+
+/* Card do Saldo (tem que ficar por cima do azul) */
+.card-destaque {
+    position: relative;
+    z-index: 10;
+}
+
+.label-cinza {
+    color: #6c757d;
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.valor-grande {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #212529;
+    margin: 10px 0;
+}
+
+/* Espaçamento interno dos gráficos e tabelas */
+.box-branco {
+    padding: 25px;
+    height: 100%;
+}
+
+/* Cores personalizadas para os valores */
+.txt-verde { color: #198754; font-weight: 600; }
+.txt-vermelho { color: #dc3545; font-weight: 600; }
+
+/* Ajustes na tabela do Bootstrap */
+.table thead th {
+    border-bottom: 2px solid #f0f2f5;
+    color: #adb5bd;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.table td {
+    vertical-align: middle;
+    padding: 15px 10px;
+    border-bottom: 1px solid #f8f9fa;
+}

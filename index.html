@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Cifra - Dashboard Financeiro</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="fundo-azul-topo">
+        <div class="d-flex justify-content-between align-items-center px-2 mb-3">
+            <i class="bi bi-three-dots fs-3 icone-nav" title="Opções"></i>
+            <i class="bi bi-person-circle fs-3 icone-nav" title="Meu Perfil"></i>
+        </div>
+
+        <div class="text-center">
+            <div class="titulo-principal mb-2">Minha Cifra</div>
+            <h5 class="mb-0 fw-light">Controle suas finanças, visualize seu saldo e acompanhe suas movimentações!</h5>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8">
+                <div class="card card-destaque p-4 text-center">
+                    <div class="label-cinza">Saldo Total</div>
+                    
+                    <div class="valor-grande">R$ 1.480,00</div>
+                    
+                    <div>
+                        <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-2">
+                            <i class="bi bi-arrow-up-short me-1"></i> + R$ 1.480,00 este mês
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4 g-4">
+            
+            <div class="col-lg-7">
+                <div class="box-branco">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h6 class="mb-0 fw-bold text-secondary">Receitas vs Despesas</h6>
+                        <span class="badge bg-primary bg-opacity-10 text-primary">Junho/2025</span>
+                    </div>
+                    
+                    <div style="position: relative; height: 300px;">
+                        <canvas id="graficoReceitaDespesa"></canvas>
+                    </div>
+
+                    <div class="row mt-4 pt-3 border-top">
+                        <div class="col-6 text-center border-end">
+                            <small class="text-muted d-block mb-1">Total Entradas</small>
+                            <span class="txt-verde h5">R$ 3.200,00</span>
+                        </div>
+                        <div class="col-6 text-center">
+                            <small class="text-muted d-block mb-1">Total Saídas</small>
+                            <span class="txt-vermelho h5">R$ 1.720,00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="box-branco">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h6 class="mb-0 fw-bold text-secondary">Últimas Transações</h6>
+                        <a href="#" class="text-decoration-none small">Ver tudo</a>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Descrição</th>
+                                    <th class="text-end">Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-muted small">20/06</td>
+                                    <td>Salário</td>
+                                    <td class="text-end txt-verde">+ R$ 3.000,00</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted small">21/06</td>
+                                    <td>Supermercado</td>
+                                    <td class="text-end txt-vermelho">- R$ 520,00</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted small">22/06</td>
+                                    <td>Aluguel</td>
+                                    <td class="text-end txt-vermelho">- R$ 1.200,00</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted small">24/06</td>
+                                    <td>Freelance</td>
+                                    <td class="text-end txt-verde">+ R$ 200,00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+    // Script para gerar o gráfico de barras
+    // Baseado na documentação do Chart.js
+    document.addEventListener("DOMContentLoaded", function() {
+        const ctx = document.getElementById('graficoReceitaDespesa').getContext('2d');
+        
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Receitas', 'Despesas'],
+                datasets: [{
+                    label: 'Junho/2025',
+                    // Dados fixos para o exemplo do trabalho
+                    data: [3200, 1720],
+                    backgroundColor: [
+                        'rgba(25, 135, 84, 0.8)', // Verde
+                        'rgba(220, 53, 69, 0.8)'  // Vermelho
+                    ],
+                    borderRadius: 8,
+                    barThickness: 60,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } }, // Escondi a legenda padrão
+                scales: {
+                    y: { 
+                        beginAtZero: true, 
+                        grid: { color: '#f0f0f0', borderDash: [5, 5] }, 
+                        border: { display: false },
+                        ticks: { callback: function(value) { return 'R$ ' + value; } }
+                    },
+                    x: { grid: { display: false }, border: { display: false } }
+                }
+            }
+        });
+    });
+    </script>
+</body>
+</html>
